@@ -11,7 +11,14 @@ config_version=4
 [application]
 
 config/name="Flappy Bird"
+run/main_scene="res://UserInterface/Scene.tscn"
 config/icon="res://icon.png"
+
+[display]
+
+window/size/width=288
+window/size/height=512
+window/size/resizable=false
 
 [gui]
 
