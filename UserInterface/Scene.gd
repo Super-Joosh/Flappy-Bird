@@ -1,13 +1,17 @@
 extends ParallaxBackground
 
-onready var sky = $"Sky/Background-1"
+onready var layer_node = $"Layer/Sprite"
+enum BRO {GROUND, SKY}
+export(BRO) var sprite = BRO.GROUND
 
 var scroll_speed = 100
 
 func _ready():
-	print("Hello World! This is a Flappy Bird game!")
 	randomize()
-	sky.texture = load("res://FlappyAsset/background-" + String(randi() % 2 + 1) + ".png")
+	if (sprite == 0):
+		layer_node.texture = load("res://FlappyAsset/base.png")
+	elif (sprite == 1):
+		layer_node.texture = load("res://FlappyAsset/background-" + String(randi() % 2 + 1) + ".png")
 
 
 func _process(delta):

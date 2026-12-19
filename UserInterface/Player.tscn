@@ -10,14 +10,14 @@
 
 [sub_resource type="SpriteFrames" id=1]
 animations = [ {
-"frames": [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 6 ), ExtResource( 3 ) ],
-"loop": false,
-"name": " yellow_flap",
-"speed": 7.0
-}, {
 "frames": [ ExtResource( 7 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 4 ) ],
 "loop": false,
 "name": "red_flap",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 6 ), ExtResource( 3 ) ],
+"loop": false,
+"name": "yellow_flap",
 "speed": 7.0
 } ]
 
@@ -84,7 +84,7 @@ script = ExtResource( 1 )
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 frames = SubResource( 1 )
-animation = " yellow_flap"
+animation = "yellow_flap"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2( 1.5, 1.5 )
