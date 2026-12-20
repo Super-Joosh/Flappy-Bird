@@ -59,3 +59,19 @@ func _on_Player_body_entered(body):
 	
 func player_move(value: bool) -> void:
 	set_process(value)
+	
+func stop_moving():
+	set_process(false)
+	anim_sprite.stop()
+	anim_player.stop()
+	
+func start():
+	anim_player.seek(0.0, true)
+	anim_player.stop()
+	set_process(true)
+	rotation_degrees = -30
+	rot_speed = 0.0
+	velocity.y = jvelocity
+	anim_sprite.stop()
+	anim_sprite.frame = 0
+	anim_sprite.play()

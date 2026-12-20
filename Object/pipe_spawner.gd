@@ -12,7 +12,7 @@ func _on_Timer_timeout():
 	var pipe = Pipes.instance()
 	randomize()
 	pipe.position.y = randi() % (264 - 120 + 1) + 120
-	pipe.position.x = 470
+	pipe.position.x = 330
 	self.connect("update_score", self, "add_score")
 	$"../../CanvasLayer".add_child(pipe)
 	

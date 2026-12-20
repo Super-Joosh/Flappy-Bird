@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://FlappyAsset/message.png" type="Texture" id=1]
+[ext_resource path="res://UserInterface/ScoreContainer.gd" type="Script" id=2]
+[ext_resource path="res://FlappyAsset/panel_score.png" type="Texture" id=3]
+[ext_resource path="res://FlappyAsset/button_play_pressed.png" type="Texture" id=4]
+[ext_resource path="res://FlappyAsset/button_play_normal.png" type="Texture" id=5]
+[ext_resource path="res://FlappyAsset/gameover.png" type="Texture" id=6]
+[ext_resource path="res://UserInterface/HUD.gd" type="Script" id=7]
+
+[node name="HUD" type="TextureButton"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 7 )
+
+[node name="Banner" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -112.0
+margin_top = -163.0
+margin_right = 112.0
+margin_bottom = 163.0
+texture = ExtResource( 1 )
+expand = true
+
+[node name="ScoreContainer" type="HBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -40.0
+margin_top = 16.0
+margin_right = 40.0
+margin_bottom = 64.0
+alignment = 1
+script = ExtResource( 2 )
+
+[node name="ScorePanel" type="TextureRect" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -128.0
+margin_top = -96.0
+margin_right = 126.0
+margin_bottom = 34.0
+texture = ExtResource( 3 )
+stretch_mode = 1
+
+[node name="PointScoreContainer" type="HBoxContainer" parent="ScorePanel"]
+margin_left = 181.0
+margin_top = 38.0
+margin_right = 230.0
+margin_bottom = 62.0
+script = ExtResource( 2 )
+
+[node name="BestScoreContainer" type="HBoxContainer" parent="ScorePanel"]
+margin_left = 184.0
+margin_top = 88.0
+margin_right = 233.0
+margin_bottom = 112.0
+script = ExtResource( 2 )
+
+[node name="RestartButton" type="TextureButton" parent="ScorePanel"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -31.0
+margin_top = 79.0
+margin_right = 34.0
+margin_bottom = 119.0
+texture_normal = ExtResource( 5 )
+texture_pressed = ExtResource( 4 )
+expand = true
+
+[node name="GameOver" type="TextureRect" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -96.0
+margin_top = 56.0
+margin_right = 96.0
+margin_bottom = 98.0
+texture = ExtResource( 6 )
+
+[connection signal="pressed" from="." to="." method="_on_HUD_pressed"]
+[connection signal="startGame" from="." to="." method="_on_HUD_startGame"]
+[connection signal="pressed" from="ScorePanel/RestartButton" to="." method="_on_RestartButton_pressed"]
